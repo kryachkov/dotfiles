@@ -17,6 +17,7 @@
     "modules-right": [
         "mpd",
         "idle_inhibitor",
+        "clock#utc",
         "pulseaudio",
         "network",
         "power-profiles-daemon",
@@ -27,7 +28,6 @@
         // "sway/language",
         "battery",
         "clock",
-        "clock#utc",
         "tray"
     ],
     // Modules configuration
@@ -133,7 +133,7 @@
       "timezone": "",
       "locale": "sv_SE.utf8",
       "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-      "format": "Local: {:%Y-%m-%d %H:%M}",
+      "format": "{:%Y-%m-%d %H:%M}",
       "format-alt": "{:%Y-%m-%d}",
       "calendar": {
         "weeks-pos": "left",
