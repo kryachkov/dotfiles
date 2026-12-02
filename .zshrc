@@ -204,7 +204,7 @@ aztofu() {
   podman run -it --rm \
     --workdir=/srv/workspace \
     -v "${HOME}/.azure:/root/.azure:Z" \
-    -v "$(pwd):/srv/workspace:Z" \
+    -v "$(pwd):/srv/workspace:z" \
     localhost/tofu-azure:$OPENTOFU_VERSION "$@"
 }
 
