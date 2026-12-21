@@ -73,7 +73,7 @@ HIST_STAMPS="%F %T %Z"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git kubectl)
+plugins=(git kubectl systemd)
 
 # fix for git prompt not rendered in minimal theme
 zstyle ':omz:alpha:lib:git' async-prompt force
