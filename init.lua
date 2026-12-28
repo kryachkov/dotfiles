@@ -141,6 +141,11 @@ require("lazy").setup({
       branch = 'main',
       lazy = false,
       build = ':TSUpdate',
+      config = function()
+        require('nvim-treesitter').install({
+          'go', 'gomod', 'gotmpl', 'python', 'yaml', 'bash', 'ruby', 'groovy', 'dockerfile', 'lua',
+        })
+      end,
     },
     { 'wsdjeg/vim-fetch' },
     { 'slim-template/vim-slim' }
@@ -203,19 +208,40 @@ vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
   command = 'setfiletype slim'
 })
 
-vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
-  pattern = { '*.py' },
-  command = 'set colorcolumn=88,107'
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'python',
+  callback = function()
+    vim.opt_local.colorcolumn = '88,107'
+  end,
 })
 
-vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
-  pattern = { '*.go' },
-  command = 'set noexpandtab | set tabstop=2 | set shiftwidth=2 | set listchars=tab:‣·,nbsp:·,trail:·,extends:>,precedes:<'
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'go',
+  callback = function()
+    vim.opt_local.expandtab = false
+    vim.opt_local.tabstop = 2
+    vim.opt_local.shiftwidth = 2
+    vim.opt_local.listchars = {
+      tab = '│ ',     -- thin indent guide
+      lead = '·',     -- leading spaces, which gofmt would replace with tabs
+      trail = '·',
+      nbsp = '␣',
+      extends = '›',
+      precedes = '‹',
+    }
+  end,
 })
 
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
   pattern = { 'user-data' },
   command = 'setfiletype yaml'
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function(args)
+    -- pcall: silently skip filetypes that have no parser installed
+    pcall(vim.treesitter.start, args.buf)
+  end,
 })
 
 function map(mode, shortcut, command)
@@ -291,12 +317,6 @@ vim.lsp.config('yamlls', {
     }
   }
 })
---
--- vim.lsp.config('rubocop', {
---   init_options = {
---     safeAutocorrect = false,
---   }
--- })
 
 vim.diagnostic.config({
   virtual_text = {
